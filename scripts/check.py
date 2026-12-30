@@ -40,7 +40,14 @@ def evaluate(d):
     options = records(d, "options")
     require(len(options) >= 2)
     budget, limit = number(d["budget"]), number(d["max_ms"])
-    return {"feasible": [x["id"] for x in options if number(x["cost"]) <= budget and number(x["latency_ms"]) <= limit]}
+    feasible = []
+    for option in options:
+        # Validate both measurements even when the first one exceeds its limit.
+        cost = number(option["cost"])
+        latency = number(option["latency_ms"])
+        if cost <= budget and latency <= limit:
+            feasible.append(option["id"])
+    return {"feasible": feasible}
 
 
 def decode(pairs):
@@ -65,7 +72,9 @@ def main():
             output = EXAMPLE
         elif args.self_test:
             require(evaluate(EXAMPLE) == EXPECTED)
-            for bad in ({}, None, []):
+            over_budget = {"id": "incomplete", "cost": EXAMPLE["budget"] + 1}
+            incomplete = dict(EXAMPLE, options=[*EXAMPLE["options"], over_budget])
+            for bad in ({}, None, [], incomplete):
                 try:
                     evaluate(bad)
                 except (TypeError, KeyError, ValueError):

@@ -44,9 +44,12 @@ Run from this repository with Python 3.10 or newer. Only the standard library is
 
 ```sh
 python3 -I scripts/check.py --self-test
+python3 -I scripts/test_check.py
 python3 -I scripts/check.py --example
 python3 -I scripts/check.py --input /path/to/input.json
 ```
+
+Each option requires a unique non-empty ID, cost and latency_ms. Both measurements must be finite, non-negative numbers, including for options that exceed the budget. Invalid input exits with status 2.
 
 Sample input
 
