@@ -1,0 +1,4 @@
+interface:
+  display_name: Architect
+  short_description: Compare architecture options and record design decisions
+  default_prompt: Use $architect to compare architecture options and document system boundaries, trade-offs, migration and recovery decisions. Respond in my language.
